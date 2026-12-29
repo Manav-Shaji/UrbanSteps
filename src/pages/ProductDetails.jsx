@@ -1,7 +1,8 @@
-import { Badge, Button, Col, Container, Row } from "react-bootstrap";
+import { Accordion, Badge, Breadcrumb, Button, Col, Container, Row } from "react-bootstrap";
 import { Link, useParams } from "react-router-dom";
 import { Star } from "lucide-react";
 import { useSelector } from "react-redux";
+import ProductCard from "../components/ProductCard";
 function ProductDetails({ products, handleAddToCart }) {
   const { id } = useParams();
   const cartItems = useSelector((state) => state.cart);
@@ -20,10 +21,12 @@ function ProductDetails({ products, handleAddToCart }) {
       </Container>
     );
   }
+  const related = products.filter(item => item.id !== product.id && item.category === product.category).slice(0, 4);
   const isOutOfStock = product.stock < 1;
   const isInCart = cartItems.some((item) => item.id === product.id);
   return (
     <Container as="main" className="product-detail-page">
+      <Breadcrumb className="urban-breadcrumb"><Breadcrumb.Item linkAs={Link} linkProps={{ to: "/" }}>Home</Breadcrumb.Item><Breadcrumb.Item linkAs={Link} linkProps={{ to: "/products" }}>Shop</Breadcrumb.Item><Breadcrumb.Item active>{product.name}</Breadcrumb.Item></Breadcrumb>
       <Row className="g-3 g-lg-4 align-items-center">
         <Col md={6}>
           <div className="product-detail-image-wrap">
@@ -82,12 +85,19 @@ function ProductDetails({ products, handleAddToCart }) {
                 </Button>
               )}
             </div>
-            <Link to="/" className="product-detail-back">
-              Continue browsing
-            </Link>
+            <Link to="/products" className="product-detail-back">Continue browsing</Link>
+            <Accordion defaultActiveKey="0" className="urban-detail-accordion">
+              <Accordion.Item eventKey="0"><Accordion.Header>Product overview</Accordion.Header>
+                <Accordion.Body>{product.description || `${product.name} by ${product.brand} · ${product.category}.`}</Accordion.Body>
+              </Accordion.Item>
+              <Accordion.Item eventKey="1"><Accordion.Header>Availability</Accordion.Header>
+                <Accordion.Body>{isOutOfStock ? "Currently out of stock." : `${product.stock} available in this demo store.`}</Accordion.Body>
+              </Accordion.Item>
+            </Accordion>
           </div>
         </Col>
       </Row>
+      {related.length > 0 && <section className="urban-related"><div className="home-section-heading"><div><p className="section-eyebrow">More to explore</p><h2>You might also like.</h2></div><Button as={Link} to="/products" variant="outline-dark">Shop collection</Button></div><ProductCard products={related} handleAddToCart={handleAddToCart} /></section>}
     </Container>
   );
 }

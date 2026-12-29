@@ -1,4 +1,4 @@
-import { Button, Container } from "react-bootstrap";
+import { Button, Card, Container } from "react-bootstrap";
 import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard";
@@ -40,19 +40,18 @@ function Home({ products, handleAddToCart }) {
             </div>
           </div>
           <div className="home-category-grid">
-            {categories.map((category) => (
-              <Link
-                className="home-category-link"
-                key={category}
-                to={`/categories/${encodeURIComponent(category)}`}
-              >
-                <span>{category}</span>
-                <ArrowUpRight
-                  className="home-category-arrow"
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
+            {categories.map((category) => {
+              const items = products.filter(product => product.category === category);
+              return (
+                <Card as={Link} className="home-category-link urban-category-card" key={category}
+                  to={`/categories/${encodeURIComponent(category)}`}>
+                  <div className="urban-category-photo"><Card.Img src={items[0].image} alt="" loading="lazy" /></div>
+                  <Card.Body><span><strong>{category}</strong><small>{items.length} styles</small></span>
+                    <ArrowUpRight className="home-category-arrow" aria-hidden="true" />
+                  </Card.Body>
+                </Card>
+              );
+            })}
           </div>
         </section>
       </Container>

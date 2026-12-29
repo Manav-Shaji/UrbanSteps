@@ -1,5 +1,7 @@
-import { Badge, Col, Container, Form, Row, Table } from "react-bootstrap";
+import { useState } from "react";
+import { Badge, Col, Container, Form, InputGroup, Row, Table } from "react-bootstrap";
 import { useDispatch } from "react-redux";
+import { Search } from "lucide-react";
 import { toast } from "react-toastify";
 import {
   changeUserRole,
@@ -13,6 +15,9 @@ const STATUS_COLORS = {
 
 function ListUsers({ users }) {
   const dispatch = useDispatch();
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const visibleUsers = users.filter(user => `${user.fullName || ""} ${user.email || ""}`.toLowerCase().includes(search.trim().toLowerCase()) && (statusFilter === "All" || user.status === statusFilter));
   const capitalizeFirstLetter = (value) =>
     value.charAt(0).toUpperCase() + value.slice(1);
   const handleRoleChange = (email, role) => {
@@ -32,7 +37,7 @@ function ListUsers({ users }) {
         </header>
         <Row>
           <Col xs={12}>
-            <div className="admin-table-panel">
+            <div className="admin-table-panel"><div className="urban-admin-toolbar"><InputGroup><InputGroup.Text><Search size={17}/></InputGroup.Text><Form.Control aria-label="Search accounts" placeholder="Search name or email" value={search} onChange={event => setSearch(event.target.value)} /></InputGroup><Form.Select aria-label="Filter account status" value={statusFilter} onChange={event => setStatusFilter(event.target.value)}><option>All</option><option>Active</option><option>Inactive</option></Form.Select><Badge bg="secondary">{visibleUsers.length} accounts</Badge></div>
               <div className="table-responsive">
                 <Table bordered hover className="admin-table mb-0">
                   <thead>
@@ -44,14 +49,14 @@ function ListUsers({ users }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {users.length === 0 ? (
+                    {visibleUsers.length === 0 ? (
                       <tr>
                         <td colSpan={4} className="text-center">
                           No users found.
                         </td>
                       </tr>
                     ) : (
-                      users.map((user) => {
+                      visibleUsers.map((user) => {
                         const statusColor =
                           STATUS_COLORS[user.status] || "warning";
                         return (

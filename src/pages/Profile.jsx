@@ -1,8 +1,9 @@
-import { Button, Card, Col, Container, Row } from "react-bootstrap";
+import { Badge, Button, Card, Col, Container, ListGroup, Row } from "react-bootstrap";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { userLogout } from "../redux/userSlice.js";
+import { ArrowRight, LayoutDashboard, Package, ShoppingBag, UserRound } from "lucide-react";
 function Profile() {
   const user = useSelector((state) => state.user.currentUser);
   const dispatch = useDispatch();
@@ -37,9 +38,9 @@ function Profile() {
   return (
     <main className="account-page profile-page">
       <Container>
-        <Row className="justify-content-center">
-          <Col xs={12} md={8} lg={6}>
-            <Card className="profile-card">
+        <Row className="g-3 urban-profile-layout">
+          <Col xs={12} lg={7}>
+            <Card className="profile-card urban-profile-card h-100">
               <Card.Body className="profile-card-body">
                 <div className="profile-avatar">
                   {fullName.charAt(0).toUpperCase()}
@@ -47,7 +48,7 @@ function Profile() {
                 <div className="profile-heading">
                   <p className="section-eyebrow">My account</p>
                   <h1>{fullName}</h1>
-                  <p>{role} account</p>
+                  <Badge className="urban-role-badge" bg="secondary">{role} account</Badge>
                 </div>
                 <dl className="profile-details">
                   <div>
@@ -76,6 +77,19 @@ function Profile() {
                 </Button>
               </Card.Body>
             </Card>
+          </Col>
+          <Col xs={12} lg={5}>
+            <Card className="urban-profile-links h-100"><Card.Body>
+              <span className="urban-profile-icon"><UserRound size={24}/></span>
+              <p className="section-eyebrow mt-3">Your Urban Step space</p>
+              <h2>Account shortcuts.</h2>
+              <p className="text-muted">Find your orders and explore your next pair.</p>
+              <ListGroup variant="flush">
+                <ListGroup.Item as={Link} to={user.role === "user" ? "/user/dashboard" : "/dashboard"} action><LayoutDashboard size={18}/> My dashboard <ArrowRight size={16}/></ListGroup.Item>
+                <ListGroup.Item as={Link} to="/user/orders" action><Package size={18}/> My orders <ArrowRight size={16}/></ListGroup.Item>
+                <ListGroup.Item as={Link} to="/products" action><ShoppingBag size={18}/> Explore collection <ArrowRight size={16}/></ListGroup.Item>
+              </ListGroup>
+            </Card.Body></Card>
           </Col>
         </Row>
       </Container>

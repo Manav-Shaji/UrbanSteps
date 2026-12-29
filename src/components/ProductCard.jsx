@@ -1,5 +1,6 @@
-import { Button, Card, Col, Row } from "react-bootstrap";
+import { Badge, Button, Card, Col, Row } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import { Star } from "lucide-react";
 import { useSelector } from "react-redux";
 
 function ProductCard({ products, handleAddToCart }) {
@@ -15,6 +16,7 @@ function ProductCard({ products, handleAddToCart }) {
                 to={`/details/${product.id}`}
                 className="product-card-image-link">
                 <div className="product-card-image-wrap">
+                  {product.stock < 1 && <Badge className="urban-stock-float" bg="secondary">Sold out</Badge>}
                   <Card.Img
                     src={product.image}
                     alt={product.name}
@@ -32,7 +34,7 @@ function ProductCard({ products, handleAddToCart }) {
                     {product.name}
                   </Link>
                 </Card.Title>
-                <span className="product-card-category">{product.category}</span>
+                <div className="urban-product-meta"><span className="product-card-category">{product.category}</span><span className="urban-product-rating"><Star size={13} fill="currentColor" aria-hidden="true" /> {product.rating}</span></div>
                 <div className="product-card-purchase">
                   <strong className="product-card-price">
                     ₹{product.price.toLocaleString("en-IN")}

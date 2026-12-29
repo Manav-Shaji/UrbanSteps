@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Button, Container, Modal, Table } from "react-bootstrap";
-import { Minus, Plus, Trash2 } from "lucide-react";
+import { Button, Card, Col, Container, Modal, Row } from "react-bootstrap";
+import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import {
@@ -68,99 +68,45 @@ function Cart({ cartItems }) {
             </Button>
           </div>
         ) : (
-          <div className="cart-panel">
-            <div className="table-responsive">
-              <Table hover className="cart-table align-middle mb-0">
-                <thead>
-                  <tr>
-                    <th>S.No.</th>
-                    <th>Product</th>
-                    <th>Price</th>
-                    <th>Quantity</th>
-                    <th>Subtotal</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {detailedCartItems.map((item, index) => {
+          <Row className="g-3 urban-cart-layout">
+            <Col lg={8}>
+              <Card className="urban-cart-items">
+                <Card.Header><ShoppingBag size={19} /> Your selection <span>{totalItems} items</span></Card.Header>
+                <Card.Body className="p-0">
+                  {detailedCartItems.map(item => {
                     const { currentItem, stock, subtotal } = item;
-
                     return (
-                      <tr key={item.id}>
-                        <td>{index + 1}</td>
-                        <td>
-                          <div className="cart-product">
-                            <img
-                              src={currentItem.image}
-                              alt={currentItem.name}
-                              className="cart-product-image"
-                            />
-                            <div>
-                              <strong>{currentItem.name}</strong>
-                              <div className="text-muted">
-                                {currentItem.brand}
-                              </div>
-                            </div>
-                          </div>
-                        </td>
-                        <td>₹{currentItem.price.toLocaleString("en-IN")}</td>
-                        <td>
-                          <div className="cart-quantity-control">
-                            <Button
-                              variant="outline-secondary"
-                              className="cart-quantity-button"
-                              aria-label={`Decrease ${item.name} quantity`}
-                              disabled={item.quantity <= 1}
-                              onClick={() =>
-                                dispatch(decreaseQuantity(item.id))
-                              }>
-                              <Minus size={16} />
-                            </Button>
-                            <span className="cart-quantity-value">
-                              {item.quantity}
-                            </span>
-                            <Button
-                              variant="outline-secondary"
-                              className="cart-quantity-button"
-                              aria-label={`Increase ${item.name} quantity`}
-                              disabled={item.quantity >= stock}
-                              onClick={() =>
-                                dispatch(increaseCartItemQuantity(item.id))
-                              }>
-                              <Plus size={16} />
-                            </Button>
-                          </div>
-                        </td>
-                        <td>₹{subtotal.toLocaleString("en-IN")}</td>
-                        <td>
-                          <Button
-                            variant="outline-danger"
-                            className="cart-remove-button"
-                            aria-label={`Remove ${item.name} from cart`}
-                            title={`Remove ${item.name}`}
-                            onClick={() => setSelectedItem(item)}>
-                            <Trash2 size={18} />
-                          </Button>
-                        </td>
-                      </tr>
+                      <div className="urban-cart-item" key={item.id}>
+                        <Link to={`/details/${item.id}`} className="urban-cart-image"><img src={currentItem.image} alt={currentItem.name} /></Link>
+                        <div className="urban-cart-info">
+                          <Link to={`/details/${item.id}`}>{currentItem.name}</Link>
+                          <small>{currentItem.brand}</small>
+                          <span>₹{currentItem.price.toLocaleString("en-IN")} / pair</span>
+                        </div>
+                        <div className="cart-quantity-control">
+                          <Button variant="outline-secondary" className="cart-quantity-button" aria-label={`Decrease ${item.name} quantity`} disabled={item.quantity <= 1} onClick={() => dispatch(decreaseQuantity(item.id))}><Minus size={15}/></Button>
+                          <span className="cart-quantity-value">{item.quantity}</span>
+                          <Button variant="outline-secondary" className="cart-quantity-button" aria-label={`Increase ${item.name} quantity`} disabled={item.quantity >= stock} onClick={() => dispatch(increaseCartItemQuantity(item.id))}><Plus size={15}/></Button>
+                        </div>
+                        <strong className="urban-cart-subtotal">₹{subtotal.toLocaleString("en-IN")}</strong>
+                        <Button variant="outline-danger" className="cart-remove-button" aria-label={`Remove ${item.name} from cart`} title={`Remove ${item.name}`} onClick={() => setSelectedItem(item)}><Trash2 size={17}/></Button>
+                      </div>
                     );
                   })}
-                </tbody>
-              </Table>
-            </div>
-            <div className="cart-summary">
-              <div className="cart-summary-details">
-                <span>{totalItems} items</span>
-                <div className="cart-summary-total">
-                  <span>Grand Total</span>
-                  <strong>₹{grandTotal.toLocaleString("en-IN")}</strong>
-                </div>
-              </div>
-              <Button className="cart-checkout-button" onClick={handleCheckout}>
-                Checkout
-              </Button>
-            </div>
-          </div>
+                </Card.Body>
+              </Card>
+              <Button as={Link} to="/products" variant="outline-dark" className="mt-3">Continue shopping</Button>
+            </Col>
+            <Col lg={4}>
+              <Card className="urban-cart-order"><Card.Body>
+                <p className="section-eyebrow">Your bag</p><h2>Order summary</h2>
+                <div className="urban-cart-total"><span>Items</span><strong>{totalItems}</strong></div>
+                <div className="urban-cart-total"><span>Subtotal</span><strong>₹{grandTotal.toLocaleString("en-IN")}</strong></div>
+                <div className="urban-cart-grand"><span>Grand total</span><strong>₹{grandTotal.toLocaleString("en-IN")}</strong></div>
+                <Button className="cart-checkout-button w-100" onClick={handleCheckout}>Checkout</Button>
+              </Card.Body></Card>
+            </Col>
+          </Row>
         )}
       </Container>
       <Modal

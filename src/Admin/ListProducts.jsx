@@ -1,13 +1,15 @@
 import { useState } from "react";
-import { Button, Col, Container, Modal, Row, Table } from "react-bootstrap";
+import { Badge, Button, Col, Container, Form, InputGroup, Modal, Row, Table } from "react-bootstrap";
 import { useDispatch } from "react-redux";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Search, Trash2 } from "lucide-react";
 import { productDeleted } from "../redux/productsSlice.js";
 function ListProducts({ products }) {
   const dispatch = useDispatch();
   const [productToDelete, setProductToDelete] = useState(null);
+  const [search, setSearch] = useState("");
+  const visibleProducts = products.filter(product => `${product.name} ${product.brand} ${product.category}`.toLowerCase().includes(search.trim().toLowerCase()));
   const handleDelete = (product) => {
     setProductToDelete(product);
   };
@@ -36,7 +38,7 @@ function ListProducts({ products }) {
         </div>
         <Row>
           <Col xs={12}>
-            <div className="admin-table-panel">
+            <div className="admin-table-panel"><div className="urban-admin-toolbar"><InputGroup><InputGroup.Text><Search size={17}/></InputGroup.Text><Form.Control aria-label="Search products" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search inventory" /></InputGroup><Badge bg="secondary">{visibleProducts.length} products</Badge></div>
               <div className="table-responsive">
                 <Table bordered hover className="admin-table mb-0">
                   <thead>
@@ -51,21 +53,21 @@ function ListProducts({ products }) {
                     </tr>
                   </thead>
                   <tbody>
-                    {products.length === 0 ? (
+                    {visibleProducts.length === 0 ? (
                       <tr>
                         <td colSpan={7} className="text-center">
                           No products found.
                         </td>
                       </tr>
                     ) : (
-                      products.map((product, index) => (
+                      visibleProducts.map((product, index) => (
                         <tr key={product.id}>
                           <td>{index + 1}</td>
-                          <td>{product.name}</td>
+                          <td><div className="urban-inventory-product"><img src={product.image} alt="" loading="lazy" /><strong>{product.name}</strong></div></td>
                           <td>{product.brand}</td>
                           <td>{product.category}</td>
                           <td>₹{product.price.toLocaleString("en-IN")}</td>
-                          <td>{product.stock}</td>
+                          <td><Badge bg={product.stock === 0 ? "secondary" : product.stock <= 5 ? "warning" : "success"} text={product.stock > 0 && product.stock <= 5 ? "dark" : undefined}>{product.stock === 0 ? "Out of stock" : `${product.stock} in stock`}</Badge></td>
                           <td>
                             <Button
                               as={Link}

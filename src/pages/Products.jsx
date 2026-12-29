@@ -1,15 +1,17 @@
 import { useRef, useState } from "react";
 import {
+  Badge,
   Button,
   Card,
   Col,
   Container,
   Form,
   InputGroup,
+  Offcanvas,
   Pagination,
   Row,
 } from "react-bootstrap";
-import { RotateCcw, Search, X } from "lucide-react";
+import { RotateCcw, Search, SlidersHorizontal, X } from "lucide-react";
 import ProductCard from "../components/ProductCard";
 
 function sortProducts(items, sortBy) {
@@ -29,6 +31,7 @@ function sortProducts(items, sortBy) {
 
 function Products({ products, handleAddToCart }) {
   const searchInputRef = useRef(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
   const [brand, setBrand] = useState("All");
@@ -115,7 +118,14 @@ function Products({ products, handleAddToCart }) {
                   )}
                 </InputGroup>
               </Col>
-              <Col xs={6} md={3} lg={2}>
+              <Col xs={12} lg={8}>
+                <Button className="d-lg-none urban-filter-trigger" variant="outline-secondary" onClick={() => setFiltersOpen(true)}>
+                  <SlidersHorizontal size={17} /> Filters & sort {hasFilters && <Badge bg="secondary">Active</Badge>}
+                </Button>
+                <Offcanvas responsive="lg" placement="end" show={filtersOpen} onHide={() => setFiltersOpen(false)} className="urban-filter-drawer">
+                  <Offcanvas.Header closeButton><Offcanvas.Title>Refine collection</Offcanvas.Title></Offcanvas.Header>
+                  <Offcanvas.Body><Row className="g-3 w-100 m-0">
+              <Col xs={12} lg={3}>
                 <Form.Label>Category</Form.Label>
                 <Form.Select
                   value={category}
@@ -128,7 +138,7 @@ function Products({ products, handleAddToCart }) {
                   ))}
                 </Form.Select>
               </Col>
-              <Col xs={6} md={3} lg={2}>
+              <Col xs={12} lg={3}>
                 <Form.Label>Brand</Form.Label>
                 <Form.Select
                   value={brand}
@@ -141,7 +151,7 @@ function Products({ products, handleAddToCart }) {
                   ))}
                 </Form.Select>
               </Col>
-              <Col xs={12} lg={4}>
+              <Col xs={12} lg={6}>
                 <Form.Label>Sort by</Form.Label>
                 <Form.Select
                   value={sort}
@@ -156,6 +166,8 @@ function Products({ products, handleAddToCart }) {
                   <option value="rating">Highest Rated</option>
                 </Form.Select>
               </Col>
+              <Col xs={12} className="d-lg-none"><Button variant="primary" className="w-100" onClick={() => setFiltersOpen(false)}>Show {filteredProducts.length} styles</Button></Col>
+              </Row></Offcanvas.Body></Offcanvas></Col>
             </Row>
             {hasFilters && (
               <div className="product-filter-actions">
@@ -163,6 +175,11 @@ function Products({ products, handleAddToCart }) {
                   Showing {filteredProducts.length} of {products.length}{" "}
                   products
                 </span>
+                <div className="urban-filter-tags">
+                  {search && <Badge pill bg="secondary" as="button" type="button" onClick={clearSearch}>Search: {search} <X size={12}/></Badge>}
+                  {category !== "All" && <Badge pill bg="secondary" as="button" type="button" onClick={() => { setCategory("All"); setCurrentPage(1); }}>{category} <X size={12}/></Badge>}
+                  {brand !== "All" && <Badge pill bg="secondary" as="button" type="button" onClick={() => { setBrand("All"); setCurrentPage(1); }}>{brand} <X size={12}/></Badge>}
+                </div>
                 <Button
                   variant="outline-secondary"
                   size="sm"

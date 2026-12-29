@@ -141,6 +141,7 @@ function Checkout({ cartItems }) {
         <header className="account-page-heading">
           <p className="section-eyebrow">Almost there</p>
           <h1>Checkout</h1>
+          <div className="urban-checkout-steps" aria-label="Checkout steps"><span>01 · Cart</span><strong>02 · Delivery & payment</strong><span>03 · Confirmation</span></div>
         </header>
         <Formik
           initialValues={{
