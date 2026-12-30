@@ -35,6 +35,7 @@ function ProductDetails({ products, handleAddToCart }) {
               alt={`${product.name} by ${product.brand}`}
               className="product-detail-image"
               fetchPriority="high"
+              decoding="async"
             />
           </div>
         </Col>

@@ -391,3 +391,11 @@ button,
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Feedback while a page is being downloaded. */
+.route-loading {
+  display: grid;
+  min-height: 45vh;
+  place-items: center;
+  color: inherit;
+}

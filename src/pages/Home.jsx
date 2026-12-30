@@ -45,7 +45,7 @@ function Home({ products, handleAddToCart }) {
               return (
                 <Card as={Link} className="home-category-link urban-category-card" key={category}
                   to={`/categories/${encodeURIComponent(category)}`}>
-                  <div className="urban-category-photo"><Card.Img src={items[0].image} alt="" loading="lazy" /></div>
+                  <div className="urban-category-photo"><Card.Img src={items[0].image} alt="" loading="lazy" decoding="async" /></div>
                   <Card.Body><span><strong>{category}</strong><small>{items.length} styles</small></span>
                     <ArrowUpRight className="home-category-arrow" aria-hidden="true" />
                   </Card.Body>

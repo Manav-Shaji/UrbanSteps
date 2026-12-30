@@ -316,6 +316,7 @@ function Checkout({ cartItems }) {
                               src={item.currentItem.image}
                               alt={item.currentItem.name}
                               className="checkout-summary-image"
+                              loading="lazy" decoding="async"
                             />
                             <div className="checkout-summary-details">
                               <strong>{item.currentItem.name}</strong>

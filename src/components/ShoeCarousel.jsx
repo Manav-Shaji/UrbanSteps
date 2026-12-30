@@ -47,6 +47,7 @@ function ShoeCarousel() {
               alt={slide.imageAlt}
               fetchPriority={slide.id === "running" ? "high" : "auto"}
               loading={slide.id === "running" ? "eager" : "lazy"}
+              decoding="async"
             />
             <div className="home-hero-shade" aria-hidden="true" />
             <Carousel.Caption className="home-hero-caption">

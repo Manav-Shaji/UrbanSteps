@@ -63,7 +63,7 @@ function ListProducts({ products }) {
                       visibleProducts.map((product, index) => (
                         <tr key={product.id}>
                           <td>{index + 1}</td>
-                          <td><div className="urban-inventory-product"><img src={product.image} alt="" loading="lazy" /><strong>{product.name}</strong></div></td>
+                          <td><div className="urban-inventory-product"><img src={product.image} alt="" loading="lazy" decoding="async" /><strong>{product.name}</strong></div></td>
                           <td>{product.brand}</td>
                           <td>{product.category}</td>
                           <td>₹{product.price.toLocaleString("en-IN")}</td>

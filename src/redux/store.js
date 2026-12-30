@@ -97,14 +97,28 @@ const store = configureStore({
 let currentTheme = store.getState().theme.mode;
 document.documentElement.dataset.theme = currentTheme;
 
+// Save only the data that changed after an action.
+let previousState = null;
+
 store.subscribe(() => {
   const state = store.getState();
   try {
-    localStorage.setItem("shoeStoreUserState", JSON.stringify(state.user));
-    localStorage.setItem("shoeStoreProducts", JSON.stringify(state.products));
-    localStorage.setItem("cartItems", JSON.stringify(state.cart));
-    localStorage.setItem("shoeStoreOrders", JSON.stringify(state.orders));
-    localStorage.setItem("theme", state.theme.mode);
+    if (state.user !== previousState?.user) {
+      localStorage.setItem("shoeStoreUserState", JSON.stringify(state.user));
+    }
+    if (state.products !== previousState?.products) {
+      localStorage.setItem("shoeStoreProducts", JSON.stringify(state.products));
+    }
+    if (state.cart !== previousState?.cart) {
+      localStorage.setItem("cartItems", JSON.stringify(state.cart));
+    }
+    if (state.orders !== previousState?.orders) {
+      localStorage.setItem("shoeStoreOrders", JSON.stringify(state.orders));
+    }
+    if (state.theme !== previousState?.theme) {
+      localStorage.setItem("theme", state.theme.mode);
+    }
+    previousState = state;
   } catch (error) {
     console.error("Could not save store state to localStorage.", error);
   }

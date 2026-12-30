@@ -67,6 +67,7 @@ function UserOrders() {
                                   src={item.image}
                                   alt={item.name}
                                   className="cart-product-image"
+                                  loading="lazy" decoding="async"
                                 />
                                 <div>
                                   <strong>{item.name}</strong>

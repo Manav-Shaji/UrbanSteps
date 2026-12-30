@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import {
   BrowserRouter,
   Navigate,
@@ -14,24 +14,26 @@ import AdminLayout from "./Layouts/AdminLayout.jsx";
 import UserLayout from "./Layouts/UserLayout.jsx";
 import Protect from "./utils/Protect.jsx";
 import Home from "./pages/Home.jsx";
-import About from "./pages/About.jsx";
-import Contact from "./pages/Contact.jsx";
-import Category from "./pages/Category.jsx";
-import ProductDetails from "./pages/ProductDetails.jsx";
-import Products from "./pages/Products.jsx";
-import Auth from "./pages/Auth.jsx";
-import Cart from "./pages/Cart.jsx";
-import Checkout from "./pages/Checkout.jsx";
-import OrderSuccess from "./pages/OrderSuccess.jsx";
-import Profile from "./pages/Profile.jsx";
 import Unauthorized from "./pages/Unauthorized.jsx";
-import ListProducts from "./Admin/ListProducts.jsx";
-import AddProduct from "./Admin/AddProduct.jsx";
-import EditProduct from "./Admin/EditProduct.jsx";
-import ListUsers from "./Admin/ListUsers.jsx";
-import Dashboard from "./Admin/components/Dashboard.jsx";
-import UserDashboard from "./User/UserDashboard.jsx";
-import UserOrders from "./User/UserOrders.jsx";
+
+// Load other pages only when the user opens them.
+const About = lazy(() => import("./pages/About.jsx"));
+const Contact = lazy(() => import("./pages/Contact.jsx"));
+const Category = lazy(() => import("./pages/Category.jsx"));
+const ProductDetails = lazy(() => import("./pages/ProductDetails.jsx"));
+const Products = lazy(() => import("./pages/Products.jsx"));
+const Auth = lazy(() => import("./pages/Auth.jsx"));
+const Cart = lazy(() => import("./pages/Cart.jsx"));
+const Checkout = lazy(() => import("./pages/Checkout.jsx"));
+const OrderSuccess = lazy(() => import("./pages/OrderSuccess.jsx"));
+const Profile = lazy(() => import("./pages/Profile.jsx"));
+const ListProducts = lazy(() => import("./Admin/ListProducts.jsx"));
+const AddProduct = lazy(() => import("./Admin/AddProduct.jsx"));
+const EditProduct = lazy(() => import("./Admin/EditProduct.jsx"));
+const ListUsers = lazy(() => import("./Admin/ListUsers.jsx"));
+const Dashboard = lazy(() => import("./Admin/components/Dashboard.jsx"));
+const UserDashboard = lazy(() => import("./User/UserDashboard.jsx"));
+const UserOrders = lazy(() => import("./User/UserOrders.jsx"));
 
 function RouteEffects() {
   const { pathname } = useLocation();
@@ -88,99 +90,101 @@ function App() {
         draggable
         theme={theme === "dark" ? "dark" : "light"}
       />
-      <Routes>
-        <Route element={<PublicLayout cartItems={cartCount} />}>
-          <Route
-            path="/"
-            element={
-              <Home products={products} handleAddToCart={handleAddToCart} />
-            }
-          />
-          <Route
-            path="/products"
-            element={
-              <Products products={products} handleAddToCart={handleAddToCart} />
-            }
-          />
-          <Route
-            path="/categories/:category"
-            element={
-              <Category products={products} handleAddToCart={handleAddToCart} />
-            }
-          />
-          <Route
-            path="/details/:id"
-            element={
-              <ProductDetails
-                products={products}
-                handleAddToCart={handleAddToCart}
+      <Suspense fallback={<div className="route-loading" role="status">Loading page...</div>}>
+        <Routes>
+          <Route element={<PublicLayout cartItems={cartCount} />}>
+            <Route
+              path="/"
+              element={
+                <Home products={products} handleAddToCart={handleAddToCart} />
+              }
+            />
+            <Route
+              path="/products"
+              element={
+                <Products products={products} handleAddToCart={handleAddToCart} />
+              }
+            />
+            <Route
+              path="/categories/:category"
+              element={
+                <Category products={products} handleAddToCart={handleAddToCart} />
+              }
+            />
+            <Route
+              path="/details/:id"
+              element={
+                <ProductDetails
+                  products={products}
+                  handleAddToCart={handleAddToCart}
+                />
+              }
+            />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/cart" element={<Cart cartItems={cartItems} />} />
+            <Route
+              element={
+                <Protect allowedRoles={["user", "seller", "admin"]} />
+              }>
+              <Route
+                path="/checkout"
+                element={<Checkout cartItems={cartItems} />}
               />
-            }
-          />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/profile" element={<Profile />} />
-          <Route path="/cart" element={<Cart cartItems={cartItems} />} />
-          <Route
-            element={
-              <Protect allowedRoles={["user", "seller", "admin"]} />
-            }>
-            <Route
-              path="/checkout"
-              element={<Checkout cartItems={cartItems} />}
-            />
-            <Route
-              path="/order-success/:orderId"
-              element={<OrderSuccess />}
-            />
+              <Route
+                path="/order-success/:orderId"
+                element={<OrderSuccess />}
+              />
+            </Route>
+            <Route path="/login" element={<Auth />} />
+            <Route path="/register" element={<Auth />} />
+            <Route path="/unauthorized" element={<Unauthorized />} />
           </Route>
-          <Route path="/login" element={<Auth />} />
-          <Route path="/register" element={<Auth />} />
-          <Route path="/unauthorized" element={<Unauthorized />} />
-        </Route>
 
-        <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
-          <Route element={<AdminLayout cartItems={cartCount} />}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            <Route
-              path="/product"
-              element={<Navigate to="/product/list" replace />}
-            />
-            <Route
-              path="/product/list"
-              element={<ListProducts products={products} />}
-            />
-            <Route path="/product/add" element={<AddProduct />} />
-            <Route
-              path="/product/edit/:id"
-              element={<EditProduct products={products} />}
-            />
+          <Route element={<Protect allowedRoles={["admin", "seller"]} />}>
+            <Route element={<AdminLayout cartItems={cartCount} />}>
+              <Route path="/dashboard" element={<Dashboard />} />
+              <Route
+                path="/product"
+                element={<Navigate to="/product/list" replace />}
+              />
+              <Route
+                path="/product/list"
+                element={<ListProducts products={products} />}
+              />
+              <Route path="/product/add" element={<AddProduct />} />
+              <Route
+                path="/product/edit/:id"
+                element={<EditProduct products={products} />}
+              />
+            </Route>
           </Route>
-        </Route>
-        <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
-          <Route element={<UserLayout cartItems={cartCount} />}>
-            <Route
-              path="/user"
-              element={<Navigate to="/user/dashboard" replace />}
-            />
-            <Route path="/user/dashboard" element={<UserDashboard />} />
-            <Route path="/user/orders" element={<UserOrders />} />
+          <Route element={<Protect allowedRoles={["user", "seller", "admin"]} />}>
+            <Route element={<UserLayout cartItems={cartCount} />}>
+              <Route
+                path="/user"
+                element={<Navigate to="/user/dashboard" replace />}
+              />
+              <Route path="/user/dashboard" element={<UserDashboard />} />
+              <Route path="/user/orders" element={<UserOrders />} />
+            </Route>
           </Route>
-        </Route>
-        <Route element={<Protect allowedRoles={["admin"]} />}>
-          <Route element={<AdminLayout cartItems={cartCount} />}>
-            <Route
-              path="/admin"
-              element={<Navigate to="/dashboard" replace />}
-            />
-            <Route path="/admin/users" element={<ListUsers users={users} />} />
-            <Route
-              path="/product/users"
-              element={<Navigate to="/admin/users" replace />}
-            />
+          <Route element={<Protect allowedRoles={["admin"]} />}>
+            <Route element={<AdminLayout cartItems={cartCount} />}>
+              <Route
+                path="/admin"
+                element={<Navigate to="/dashboard" replace />}
+              />
+              <Route path="/admin/users" element={<ListUsers users={users} />} />
+              <Route
+                path="/product/users"
+                element={<Navigate to="/admin/users" replace />}
+              />
+            </Route>
           </Route>
-        </Route>
-      </Routes>
+        </Routes>
+      </Suspense>
     </BrowserRouter>
   );
 }

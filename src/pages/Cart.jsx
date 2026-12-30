@@ -77,7 +77,7 @@ function Cart({ cartItems }) {
                     const { currentItem, stock, subtotal } = item;
                     return (
                       <div className="urban-cart-item" key={item.id}>
-                        <Link to={`/details/${item.id}`} className="urban-cart-image"><img src={currentItem.image} alt={currentItem.name} /></Link>
+                        <Link to={`/details/${item.id}`} className="urban-cart-image"><img src={currentItem.image} alt={currentItem.name}  loading="lazy" decoding="async" /></Link>
                         <div className="urban-cart-info">
                           <Link to={`/details/${item.id}`}>{currentItem.name}</Link>
                           <small>{currentItem.brand}</small>

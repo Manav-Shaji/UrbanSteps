@@ -22,6 +22,7 @@ function ProductCard({ products, handleAddToCart }) {
                     alt={product.name}
                     className="product-card-image"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
               </Link>
