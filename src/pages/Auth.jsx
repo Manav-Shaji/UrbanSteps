@@ -128,7 +128,7 @@ function Auth() {
       <Container>
         <Row className="justify-content-center urban-auth-layout g-0">
           <Col lg={5} className="d-none d-lg-flex urban-auth-visual">
-            <div><p className="section-eyebrow">URBAN STEP</p><h2>Step into your own pace.</h2><p>Discover the collection. Make it yours.</p></div>
+            <div><p className="section-eyebrow">UrbanSteps</p><h2>Step into your own pace.</h2><p>Discover the collection. Make it yours.</p></div>
           </Col>
           <Col xs={12} sm={10} md={8} lg={7} className="urban-auth-form-col">
             <section className="account-panel">

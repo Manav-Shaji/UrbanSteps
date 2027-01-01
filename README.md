@@ -1,4 +1,4 @@
-# Urban Step
+# UrbanSteps
 
 A React storefront built with Vite, Redux Toolkit, React Router, and React Bootstrap. This guide maps the main files and explains how data moves through the app.
 

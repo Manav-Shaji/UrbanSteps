@@ -15,7 +15,7 @@ function Footer() {
       <Container>
         <div className="footer-main">
           <Link to="/" className="footer-brand">
-            URBAN STEP
+            UrbanSteps
           </Link>
           <nav aria-label="Footer navigation">
             <ul className="footer-links">
@@ -50,7 +50,7 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <p className="mb-0">
-            &copy; {new Date().getFullYear()} Urban Step. All rights reserved.
+            &copy; {new Date().getFullYear()} UrbanSteps. All rights reserved.
           </p>
         </div>
       </Container>
