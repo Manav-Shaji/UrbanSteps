@@ -73,7 +73,7 @@ function Navbar({ cartItems }) {
           className="brand-name"
           onClick={closeMenu}>
           <span className="brand-mark">U</span>
-          URBAN STEP
+          UrbanSteps
         </BootstrapNavbar.Brand>
 
         <BootstrapNavbar.Toggle aria-controls="navbar-menu" />

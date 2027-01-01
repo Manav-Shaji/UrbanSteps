@@ -6,11 +6,11 @@ function About() {
       <Container>
         <section className="support-hero" aria-labelledby="about-heading">
           <div>
-            <p className="section-eyebrow">About Urban Step</p>
+            <p className="section-eyebrow">About UrbanSteps</p>
             <h1 id="about-heading">Shoes for every stride.</h1>
           </div>
           <p className="support-hero-copy">
-            Urban Step brings together dependable running, training, casual,
+            UrbanSteps brings together dependable running, training, casual,
             and everyday footwear in one curated collection.
           </p>
         </section>

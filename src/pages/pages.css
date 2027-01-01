@@ -1571,7 +1571,7 @@
   cursor: pointer;
 }
 
-/* Urban Step premium collection */
+/* UrbanSteps premium collection */
 .home-content { padding-block:clamp(1.7rem,4vw,3.3rem); }
 .home-featured { margin-bottom:clamp(2.5rem,5vw,4rem); }
 .home-category-grid { border:0; gap:.85rem; grid-template-columns:repeat(auto-fit,minmax(175px,1fr)); }

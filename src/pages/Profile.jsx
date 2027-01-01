@@ -81,7 +81,7 @@ function Profile() {
           <Col xs={12} lg={5}>
             <Card className="urban-profile-links h-100"><Card.Body>
               <span className="urban-profile-icon"><UserRound size={24}/></span>
-              <p className="section-eyebrow mt-3">Your Urban Step space</p>
+              <p className="section-eyebrow mt-3">Your UrbanSteps space</p>
               <h2>Account shortcuts.</h2>
               <p className="text-muted">Find your orders and explore your next pair.</p>
               <ListGroup variant="flush">
